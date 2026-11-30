@@ -1,6 +1,11 @@
-import { createApp } from 'vue'
-import 'bootstrap/dist/css/bootstrap.min.css'
-import './style.css'
-import App from './App.vue'
+import { createApp } from 'vue';
+import { createPinia } from 'pinia';
+import 'bootstrap/dist/css/bootstrap.min.css';
+import './style.css';
+import App from './App.vue';
 
-createApp(App).mount('#app')
+const app = createApp(App);
+const pinia = createPinia();
+
+app.use(pinia);
+app.mount('#app');
