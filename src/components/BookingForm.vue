@@ -1,5 +1,22 @@
 <script setup>
+import { ref, watch } from 'vue'
+import { szobak } from '../store.js'
 
+const props = defineProps({
+  kezdeti: { type: Object, default: null }
+})
+const emit = defineEmits(['mentes', 'megse'])
+
+const ures = { vendegNev: '', szobaSzam: '', erkezes: '', tavozas: '', vendegek: 1 }
+const urlap = ref({ ...ures })
+
+watch(() => props.kezdeti, (ertek) => {
+  urlap.value = ertek ? { ...ertek } : { ...ures }
+}, { immediate: true })
+
+function kuldes() {
+  emit('mentes', { ...urlap.value })
+}
 </script>
 
 <template>

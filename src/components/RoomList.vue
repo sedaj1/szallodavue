@@ -1,6 +1,7 @@
 <script setup>
-
+defineProps({ szobak: Array })
 </script>
+
 
 <template>
   <div class="row g-3">

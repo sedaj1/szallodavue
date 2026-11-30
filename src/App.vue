@@ -1,5 +1,47 @@
 <script setup>
+import { ref } from 'vue'
+import NavBar from './components/NavBar.vue'
+import RoomFilter from './components/RoomFilter.vue'
+import RoomList from './components/RoomList.vue'
+import BookingForm from './components/BookingForm.vue'
+import BookingList from './components/BookingList.vue'
+import {
+  szobaSzuro,
+  keresettNev,
+  szobaAllapotok,
+  szurtFoglalasok,
+  foglalasLetrehoz,
+  foglalasModosit,
+  foglalasTorol
+} from './store.js'
 
+const szerkesztett = ref(null)
+const uzenet = ref({ szoveg: '', tipus: '' })
+
+function uzenetMutat(szoveg, tipus) {
+  uzenet.value = { szoveg, tipus }
+  setTimeout(() => {
+    uzenet.value = { szoveg: '', tipus: '' }
+  }, 3000)
+}
+
+function mentes(adat) {
+  const hiba = szerkesztett.value
+    ? foglalasModosit(szerkesztett.value.id, adat)
+    : foglalasLetrehoz(adat)
+
+  if (hiba) return uzenetMutat(hiba, 'danger')
+
+  uzenetMutat(szerkesztett.value ? 'Foglalás módosítva.' : 'Új foglalás rögzítve.', 'success')
+  szerkesztett.value = null
+}
+
+function torles(id) {
+  if (!confirm('Biztosan törli a foglalást?')) return
+  foglalasTorol(id)
+  if (szerkesztett.value?.id === id) szerkesztett.value = null
+  uzenetMutat('Foglalás törölve.', 'success')
+}
 </script>
 <template>
   <NavBar />

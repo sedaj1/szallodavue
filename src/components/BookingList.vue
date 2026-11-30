@@ -1,5 +1,9 @@
 <script setup>
-
+defineProps({
+  foglalasok: Array,
+  keres: String
+})
+const emit = defineEmits(['update:keres', 'szerkesztes', 'torles'])
 </script>
 
 <template>

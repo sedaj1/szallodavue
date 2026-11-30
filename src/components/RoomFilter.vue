@@ -1,6 +1,12 @@
 <script setup>
+const props = defineProps({ modelValue: Object })
+const emit = defineEmits(['update:modelValue'])
 
+function valtoz(mezo, ertek) {
+  emit('update:modelValue', { ...props.modelValue, [mezo]: ertek })
+}
 </script>
+
 
 <template>
   <div class="card card-body">
