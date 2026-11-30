@@ -1,8 +1,8 @@
 <script setup>
 
 </script>
-
-<NavBar />
+<template>
+  <NavBar />
 
   <main class="container py-4">
     <div v-if="uzenet.szoveg" :class="`alert alert-${uzenet.tipus}`">
@@ -19,26 +19,17 @@
       <div class="row g-4">
         <div class="col-lg-5">
           <h2 class="h4 mb-3">{{ szerkesztett ? 'Foglalás módosítása' : 'Új foglalás' }}</h2>
-          <BookingForm
-            :kezdeti="szerkesztett"
-            @mentes="mentes"
-            @megse="szerkesztett = null"
-          />
+          <BookingForm :kezdeti="szerkesztett" @mentes="mentes" @megse="szerkesztett = null" />
         </div>
 
         <div class="col-lg-7">
           <h2 class="h4 mb-3">Foglalások</h2>
-          <BookingList
-            v-model:keres="keresettNev"
-            :foglalasok="szurtFoglalasok"
-            @szerkesztes="szerkesztett = $event"
-            @torles="torles"
-          />
+          <BookingList v-model:keres="keresettNev" :foglalasok="szurtFoglalasok" @szerkesztes="szerkesztett = $event"
+            @torles="torles" />
         </div>
       </div>
     </section>
   </main>
+</template>
 
-<style scoped>
-
-</style>
+<style scoped></style>
