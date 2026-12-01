@@ -6,6 +6,52 @@ body{
     line-height: 1.5;
     font-style: normal;
     font-weight: 400;
-    background-color: #efefef;
+    color: #f8f9fa;
+    color-scheme: dark;
+    --bs-secondary-color: #ced4da;
+    min-height: 100vh;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url("https://wphcdn.cloud/direv/media/hotels/460086/original/28925357.webp");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
 }
 
+.card{
+    --bs-card-bg: rgba(0, 0, 0, 0.55);
+    --bs-card-border-color: rgba(255, 255, 255, 0.15);
+}
+
+.h5{
+    color: #f8f9fa;
+}
+
+.card-body p{
+    color: #f8f9fa;
+}
+
+.form-control,
+.form-select,
+.form-control:focus,
+.form-select:focus{
+    background-color: rgba(0, 0, 0, 0.45);
+    color: #f8f9fa;
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+.form-control::placeholder{
+    color: #ced4da;
+}
+
+.form-select option{
+    background-color: #212529;
+    color: #f8f9fa;
+}
+
+.table{
+    --bs-table-bg: rgba(0, 0, 0, 0.918);
+    --bs-table-color: #f8f9fa;
+    --bs-table-border-color: rgba(255, 255, 255, 0.15);
+    --bs-table-hover-bg: rgba(255, 255, 255, 0.08);
+    --bs-table-hover-color: #f8f9fa;
+}
